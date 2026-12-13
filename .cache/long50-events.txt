@@ -1,0 +1,48 @@
+data: {"stage":"parsing"}
+
+data: {"stage":"chunking","skippedPages":[]}
+
+data: {"stage":"embedding","completed":0,"total":150}
+
+data: {"stage":"embedding","completed":8,"total":150}
+
+data: {"stage":"embedding","completed":16,"total":150}
+
+data: {"stage":"embedding","completed":24,"total":150}
+
+data: {"stage":"embedding","completed":32,"total":150}
+
+data: {"stage":"embedding","completed":40,"total":150}
+
+data: {"stage":"embedding","completed":48,"total":150}
+
+data: {"stage":"embedding","completed":56,"total":150}
+
+data: {"stage":"embedding","completed":64,"total":150}
+
+data: {"stage":"embedding","completed":72,"total":150}
+
+data: {"stage":"embedding","completed":80,"total":150}
+
+data: {"stage":"embedding","completed":88,"total":150}
+
+data: {"stage":"embedding","completed":96,"total":150}
+
+data: {"stage":"embedding","completed":104,"total":150}
+
+data: {"stage":"embedding","completed":112,"total":150}
+
+data: {"stage":"embedding","completed":120,"total":150}
+
+data: {"stage":"embedding","completed":128,"total":150}
+
+data: {"stage":"embedding","completed":136,"total":150}
+
+data: {"stage":"embedding","completed":144,"total":150}
+
+data: {"stage":"embedding","completed":150,"total":150}
+
+data: {"stage":"committing","total":150}
+
+data: {"stage":"done","docId":"65e4a702978745d800bcc2dd","total":150,"skippedPages":[]}
+
