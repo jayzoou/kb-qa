@@ -9,13 +9,19 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
     "ai": "7.1.1",
     "drizzle-orm": "0.45.4",
+    "mdast-util-to-string": "4.0.0",
     "next": "16.5.1",
     "ollama-ai-provider-v2": "4.0.1",
     "postgres": "4.2.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "unpdf": "2.2.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
