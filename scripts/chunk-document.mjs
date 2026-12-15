@@ -1,5 +1,8 @@
+// 切块策略：从粗到细逐级降级——段落 → 句子 → 对半硬切，直到每片不超过 token 预算
 const sentenceSegmenter = new Intl.Segmenter('zh', { granularity: 'sentence' });
 
+// 返回去掉首尾空白后的 [start,end) 区间，而不是复制字符串——
+// 全程用“下标区间”表示片段，最后才 slice，这样 chunk 能精确对应回原文位置
 function trimRange(text, start, end) {
   const raw = text.slice(start, end);
   const left = raw.trimStart();
@@ -9,6 +12,7 @@ function trimRange(text, start, end) {
   return { start: from, end: from + trimmed.length };
 }
 
+// 按空行（连续换行）切段落
 function paragraphRanges(text, { start, end }) {
   const raw = text.slice(start, end);
   const ranges = [];
@@ -21,12 +25,14 @@ function paragraphRanges(text, { start, end }) {
   return ranges.filter(Boolean);
 }
 
+// 用 Intl.Segmenter 按中文/标点断句，比手写正则更可靠
 function sentenceRanges(text, { start, end }) {
   const local = text.slice(start, end);
   return Array.from(sentenceSegmenter.segment(local), ({ index, segment }) =>
     trimRange(text, start + index, start + index + segment.length)).filter(Boolean);
 }
 
+// 递归切分：超预算时先按段落，不行再按句子，最后才按字符二分
 function splitPlain(text, range, count, maxTokens) {
   if (count(range.start, range.end) <= maxTokens) return [range];
   for (const split of [paragraphRanges, sentenceRanges]) {
@@ -36,6 +42,8 @@ function splitPlain(text, range, count, maxTokens) {
     }
   }
 
+  // 兜底：段落、句子都切不开（如超长无标点文本）就按字符对半切。
+  // 用 Array.from 按完整字符切，避免把 emoji 等代理对劈成两半
   const characters = Array.from(text.slice(range.start, range.end));
   if (characters.length < 2) throw new Error('Token 预算过小，无法切分单个字符。');
   const mid = range.start + characters.slice(0, Math.floor(characters.length / 2)).join('').length;
@@ -43,6 +51,11 @@ function splitPlain(text, range, count, maxTokens) {
     .filter(Boolean).flatMap(piece => splitPlain(text, piece, count, maxTokens));
 }
 
+// 把一个 section 切成 chunk：
+// 1. 先把每个 block 拆成不超预算的小片（表格/代码等 protected 块不拆，保持完整）
+// 2. 再把相邻小片贪心合并，直到再加就超 maxTokens
+// 3. 开新块时，从上一块末尾回带不超过 overlap 的小片作为重叠上下文
+// 单个 protected 块超预算时独立成块并标记 oversized，由调用方决定是否报错
 export function chunkSection(section, countTokens, { maxTokens, overlap }) {
   const { text, blocks } = section;
   const count = (start, end) => countTokens(text.slice(start, end));
@@ -53,6 +66,7 @@ export function chunkSection(section, countTokens, { maxTokens, overlap }) {
     return splitPlain(text, range, count, maxTokens);
   });
 
+  // queue：正在累积、尚未输出的小片；满了就 emit 成一个 chunk
   const chunks = [];
   let queue = [];
   let overlapTokens = 0;
@@ -68,6 +82,7 @@ export function chunkSection(section, countTokens, { maxTokens, overlap }) {
   };
 
   for (const piece of pieces) {
+    // 超大的表格/代码块：不与别的内容合并，单独成块并标记 oversized
     if (piece.protected && count(piece.start, piece.end) > maxTokens) {
       emit();
       queue = [piece];
@@ -76,11 +91,14 @@ export function chunkSection(section, countTokens, { maxTokens, overlap }) {
       queue = [];
       continue;
     }
+    // 再加入这一片就超预算：先输出当前块，再开新块
     if (queue.length && count(queue[0].start, piece.end) > maxTokens) {
       emit();
       const previous = queue;
       queue = [];
       overlapTokens = 0;
+      // 从上一块末尾向前挑小片作为新块开头（重叠），直到超过 overlap 预算为止；
+      // protected 块不参与重叠，避免表格/代码被重复切碎
       const previousEnd = previous.at(-1).end;
       for (let index = previous.length - 1; index >= 0; index -= 1) {
         const tail = previous[index];

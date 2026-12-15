@@ -9,6 +9,7 @@ const provider = createOllama({
 const model = provider.embeddingModel(modelId, { truncate: false });
 const options = () => ({ model, maxRetries: 0, abortSignal: AbortSignal.timeout(120_000) });
 
+// 防御性校验：非零、维度正确、全是有限数
 function checked(vector) {
   if (!Array.isArray(vector) || vector.length !== dimensions ||
       !vector.every(Number.isFinite) || !vector.some(value => value !== 0)) {
@@ -17,6 +18,7 @@ function checked(vector) {
   return vector;
 }
 
+// 查询与文档必须使用同一个模型，向量才处于同一空间、可比较
 export async function embedQuery(value) {
   return checked((await embed({ ...options(), value })).embedding);
 }
