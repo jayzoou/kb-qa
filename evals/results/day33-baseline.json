@@ -1,0 +1,1320 @@
+{
+  "metadata": {
+    "runId": "ff5bc871-e78c-423e-8359-b9b8105b127b",
+    "startedAt": "2026-12-15T18:31:37.421Z",
+    "finishedAt": "2026-12-15T18:31:51.024Z"
+  },
+  "config": {
+    "docId": "5895b923ed664f41440b9878",
+    "documentVersion": "v2.4",
+    "documentSha256": "0d0a959e983ac0803a6c747cdc16f052c65ebc2ae816d703b8fdc8dfa3e2be11",
+    "datasetSha256": "e1ddb02551944ea260a9111fadf5ef7da774bf40dd76eb6bc2bfee942dac47e6",
+    "promptSha256": "62cc26fb788adc01e29e93462159d90396d94adacdf8fe4a1c040038005dfa55",
+    "routeSha256": "8f136aab8015de284ce624f6d9c412afb63f74567c786005cfc706b1ab0ea077",
+    "retrievalSha256": "9caa11799dd0d9415281c561b726e33ae8362e4446c8ee8fb5142ab42cee4eda",
+    "endpointSha256": "7e503c8e8819886eae64a56f192e09c0c6c0eb334c492dcde81a9cb43aa00b47",
+    "embeddingModel": "bge-m3",
+    "chatModel": "deepseek-flash",
+    "topK": 5,
+    "chunkSize": 512,
+    "overlap": 64,
+    "temperature": 0,
+    "maxOutputTokens": 600,
+    "timeoutMs": 120000
+  },
+  "summary": {
+    "totalQuestions": 10,
+    "attemptedCount": 10,
+    "successCount": 9,
+    "failedCount": 1,
+    "timeoutCount": 0,
+    "truncatedCount": 1,
+    "successRate": {
+      "count": 9,
+      "total": 10,
+      "rate": 0.9
+    },
+    "truncatedRate": {
+      "count": 1,
+      "total": 10,
+      "rate": 0.1
+    },
+    "hitAt1": {
+      "count": 5,
+      "total": 8,
+      "rate": 0.625
+    },
+    "hitAt3": {
+      "count": 8,
+      "total": 8,
+      "rate": 1
+    },
+    "hitAt5": {
+      "count": 8,
+      "total": 8,
+      "rate": 1
+    },
+    "observedHitAt5": {
+      "count": 8,
+      "total": 8,
+      "rate": 1
+    },
+    "citedAnswers": 8,
+    "answersWithInvalidCitations": 0,
+    "validCitations": 12,
+    "invalidCitations": 0,
+    "citationValidity": {
+      "count": 12,
+      "total": 12,
+      "rate": 1
+    },
+    "avgSourcesMs": {
+      "count": 10,
+      "mean": 247.33869169999997
+    },
+    "avgTtftMs": {
+      "count": 9,
+      "mean": 1010.418652888889
+    },
+    "avgTotalMs": {
+      "count": 10,
+      "mean": 1354.0708375999998
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "category": "fact",
+      "question": "首屏 JS 的体积红线是多少？按什么口径计算？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "首屏 JS 不超过 170 KB",
+        "按 gzip 压缩后的大小计算"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.1 首屏指标红线"
+          ],
+          "start": 1350,
+          "end": 1378,
+          "text": "| 首屏 JS | ≤ 170KB | gzip 后 |",
+          "lineStart": 57,
+          "lineEnd": 57
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "首屏 JS 的体积红线为 **≤ 170KB**，计算口径为 **gzip 压缩后** [2]。\n\n补充：该红线由 200KB 收紧而来（v2.2，2025-09-02）[3]；数据大屏（`/ops/dashboard`）的例外仅放宽 LCP 至 4.0s，首屏 JS 红线不放宽 [1]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "37e38e1182e4b513563af257329f700d",
+          "content": "- 数据大屏（`/ops/dashboard`）的 LCP 红线放宽到 4.0s，因为首屏需要聚合 12 个接口的数据。\n- 该例外只放宽 LCP，INP、CLS 与首屏 JS 红线不放宽。",
+          "score": 0.6409326027712149,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.3 例外：数据大屏"
+          ],
+          "start": 1483,
+          "end": 1578
+        },
+        {
+          "n": 2,
+          "chunkId": "6a5ab989722cf492e786f4c9b8348efa",
+          "content": "| 指标 | 红线 | 口径 |\n|---|---|---|\n| LCP | ≤ 2.5s | P75，4G 网络中端安卓机 |\n| INP | ≤ 200ms | P75 |\n| CLS | ≤ 0.1 | 全量 |\n| 首屏 JS | ≤ 170KB | gzip 后 |",
+          "score": 0.6124740667749463,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.1 首屏指标红线"
+          ],
+          "start": 1240,
+          "end": 1378
+        },
+        {
+          "n": 3,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.5905849229592218,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        },
+        {
+          "n": 4,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.5589476350105906,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 5,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.5531785361341152,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 1174.545209,
+        "ttftMs": 1792.506875,
+        "totalMs": 2026.239459,
+        "deltaCount": 90
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 2,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        2,
+        3,
+        1
+      ],
+      "validCitations": [
+        2,
+        3,
+        1
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q02",
+      "category": "fact",
+      "question": "主干分支叫什么？能直接推送吗？提交改动至少需要几人审核？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "主干为 main",
+        "禁止直接 push，所有改动都走 MR",
+        "至少 1 人 review"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1654,
+          "text": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。",
+          "lineStart": 73,
+          "lineEnd": 73
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "主干分支为 `main`，禁止直接 push；所有改动都需要通过 MR 提交，并且至少需要 1 人审核 [1]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.71565652388823,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        },
+        {
+          "n": 2,
+          "chunkId": "0c2129dbbba80fec0cd4ee6862598cef",
+          "content": "| 目录 | 职责 | 禁止放入 |\n|---|---|---|\n| `app/` | 路由、布局、Route Handler | 业务逻辑实现 |\n| `components/` | 可复用 UI 组件 | 直接 fetch 外部接口 |\n| `lib/` | 业务逻辑、SDK 封装 | JSX |\n| `scripts/` | 一次性脚本与评估脚本 | 被线上代码 import |",
+          "score": 0.519802804040255,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "1. 技术栈与目录约定",
+            "1.2 目录职责"
+          ],
+          "start": 300,
+          "end": 494
+        },
+        {
+          "n": 3,
+          "chunkId": "cc4559b11752a5143f8b31d33a963cc6",
+          "content": "- 大促落地页（`app/(campaign)/**`）允许整页 Client Component，因为需要复杂动画与埋点时序。\n- 使用该例外必须在 CI 白名单 `campaign-allowlist.json` 中登记，未登记的整页 Client 会被构建拦截。",
+          "score": 0.5064471952382129,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界",
+            "2.1.1 例外：营销活动页"
+          ],
+          "start": 720,
+          "end": 854
+        },
+        {
+          "n": 4,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.498845338959061,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 5,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.480122447013855,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 162.47454199999993,
+        "ttftMs": 458.53487499999983,
+        "totalMs": 552.5185000000001,
+        "deltaCount": 30
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 1,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        1
+      ],
+      "validCitations": [
+        1
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q03",
+      "category": "fact",
+      "question": "埋点事件名的标准格式是什么？购物车里点击优惠券的事件名怎么写？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "格式为 {域}_{对象}_{动作}",
+        "示例为 cart_coupon_click"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.1 事件命名"
+          ],
+          "start": 1915,
+          "end": 1973,
+          "text": "- 事件名格式为 `{域}_{对象}_{动作}`，例如购物车里点击优惠券是 `cart_coupon_click`。",
+          "lineStart": 90,
+          "lineEnd": 90
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "埋点事件名的标准格式是 `{域}_{对象}_{动作}` [1]，禁止使用中文或驼峰命名 [1]。\n\n购物车里点击优惠券的事件名写作 `cart_coupon_click` [1]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "1f2a0f605f51cc2573b6459f882c2c0c",
+          "content": "- 事件名格式为 `{域}_{对象}_{动作}`，例如购物车里点击优惠券是 `cart_coupon_click`。\n- 禁止使用中文或驼峰命名事件。",
+          "score": 0.7120699133331369,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.1 事件命名"
+          ],
+          "start": 1915,
+          "end": 1990
+        },
+        {
+          "n": 2,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.5320369759811643,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        },
+        {
+          "n": 3,
+          "chunkId": "cc4559b11752a5143f8b31d33a963cc6",
+          "content": "- 大促落地页（`app/(campaign)/**`）允许整页 Client Component，因为需要复杂动画与埋点时序。\n- 使用该例外必须在 CI 白名单 `campaign-allowlist.json` 中登记，未登记的整页 Client 会被构建拦截。",
+          "score": 0.5151444583270531,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界",
+            "2.1.1 例外：营销活动页"
+          ],
+          "start": 720,
+          "end": 854
+        },
+        {
+          "n": 4,
+          "chunkId": "5eab2b4f4417c02cb7d8d02bc3e272e6",
+          "content": "- 生产环境默认采样 10%。\n- 大促期间（以运营日历为准）调整为 100%。",
+          "score": 0.4976065766303739,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.2 前端错误上报采样率"
+          ],
+          "start": 2011,
+          "end": 2051
+        },
+        {
+          "n": 5,
+          "chunkId": "8645fea7ef2b011f044590e9a03a2304",
+          "content": "- 外部 store 统一用 `useSyncExternalStore` 封装，禁止组件直接订阅第三方 store。\n- Server Component 中禁止使用 React Context；需要共享主题时用 Client Component 的 Provider 包 `children`。\n- 状态选型表：\n\n| 状态类型 | 方案 |\n|---|---|\n| 服务端数据 | Server Component 直接取数或 Route Handler |\n| 表单输入 | 组件内受控 state |\n| UI 局部状态（弹窗、展开） | 组件内 state |\n| 跨页面共享（购物车角标） | `useSyncExternalStore` 封装的外部 store |",
+          "score": 0.4513641384786282,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.2 全局状态"
+          ],
+          "start": 870,
+          "end": 1210
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 143.4776670000001,
+        "ttftMs": 907.3792089999997,
+        "totalMs": 1028.9174170000001,
+        "deltaCount": 47
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 1,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        1
+      ],
+      "validCitations": [
+        1
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q04",
+      "category": "paraphrase",
+      "question": "页面一次展示一百条数据，应该如何优化渲染？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "按列表理解，100 行超过 50 行的阈值",
+        "必须使用虚拟滚动"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1417,
+          "text": "- 列表超过 50 行必须使用虚拟滚动。",
+          "lineStart": 61,
+          "lineEnd": 61
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "页面一次展示 100 条数据，列表已超过 50 行，按规范必须使用**虚拟滚动**优化渲染 [1]。如果页面中还存在长文档区域，可以使用 `content-visibility: auto` 降低首屏渲染成本 [1]。其他优化方式资料中未提及。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.7025045011199794,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 2,
+          "chunkId": "37e38e1182e4b513563af257329f700d",
+          "content": "- 数据大屏（`/ops/dashboard`）的 LCP 红线放宽到 4.0s，因为首屏需要聚合 12 个接口的数据。\n- 该例外只放宽 LCP，INP、CLS 与首屏 JS 红线不放宽。",
+          "score": 0.5591081688396392,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.3 例外：数据大屏"
+          ],
+          "start": 1483,
+          "end": 1578
+        },
+        {
+          "n": 3,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.5332397699272959,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 4,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.515433568921767,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        },
+        {
+          "n": 5,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.515254777569315,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 132.62587499999972,
+        "ttftMs": 1143.3061670000002,
+        "totalMs": 1309.854667,
+        "deltaCount": 63
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 1,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        1
+      ],
+      "validCitations": [
+        1
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q05",
+      "category": "paraphrase",
+      "question": "线上平时每百条前端报错默认上报多少条？活动高峰要不要全报，按什么判断？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "生产环境默认采样 10%（约每百条 10 条）",
+        "运营日历认定的大促期间采样 100%"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.2 前端错误上报采样率"
+          ],
+          "start": 2011,
+          "end": 2051,
+          "text": "- 生产环境默认采样 10%。\n- 大促期间（以运营日历为准）调整为 100%。",
+          "lineStart": 95,
+          "lineEnd": 96
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "平时生产环境默认采样 10%，即每百条前端报错约上报 10 条 [3]。大促期间调整为 100%，即全报；是否属于大促，以运营日历为准 [3]。资料中未单独给出“活动高峰”的其他判断标准 [3]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.556358195324546,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        },
+        {
+          "n": 2,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.5466568358762656,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 3,
+          "chunkId": "5eab2b4f4417c02cb7d8d02bc3e272e6",
+          "content": "- 生产环境默认采样 10%。\n- 大促期间（以运营日历为准）调整为 100%。",
+          "score": 0.5431997128487014,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.2 前端错误上报采样率"
+          ],
+          "start": 2011,
+          "end": 2051
+        },
+        {
+          "n": 4,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.5407856879276977,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 5,
+          "chunkId": "37e38e1182e4b513563af257329f700d",
+          "content": "- 数据大屏（`/ops/dashboard`）的 LCP 红线放宽到 4.0s，因为首屏需要聚合 12 个接口的数据。\n- 该例外只放宽 LCP，INP、CLS 与首屏 JS 红线不放宽。",
+          "score": 0.5269290772761052,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.3 例外：数据大屏"
+          ],
+          "start": 1483,
+          "end": 1578
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 139.52750000000015,
+        "ttftMs": 1353.4619170000005,
+        "totalMs": 1521.140375,
+        "deltaCount": 62
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 3,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        3
+      ],
+      "validCitations": [
+        3
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q06",
+      "category": "paraphrase",
+      "question": "新版本刚放给少量用户，哪些信号一出现就得立刻撤回？要等这一档观察完吗？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "JS 错误率 > 0.5%",
+        "或 LCP P75 超过红线 20%",
+        "任一条件满足即立即回滚，无需等观察期结束"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1744,
+          "end": 1803,
+          "text": "- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "lineStart": 79,
+          "lineEnd": 79
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "出现以下任一信号就应立即回滚，不用等观察期结束 [1]：\n\n- JS 错误率 > 0.5% [1]\n- LCP P75 超过红线 20% [1]（LCP 红线为 ≤ 2.5s，按此口径即超过约 3.0s）[5]\n\n灰度每档观察 30 分钟，但回滚条件满足时不等观察期结束 [1]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.5655086558451031,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 2,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.5558868218020045,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        },
+        {
+          "n": 3,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.5494852989605257,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        },
+        {
+          "n": 4,
+          "chunkId": "cc4559b11752a5143f8b31d33a963cc6",
+          "content": "- 大促落地页（`app/(campaign)/**`）允许整页 Client Component，因为需要复杂动画与埋点时序。\n- 使用该例外必须在 CI 白名单 `campaign-allowlist.json` 中登记，未登记的整页 Client 会被构建拦截。",
+          "score": 0.5151952198031496,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界",
+            "2.1.1 例外：营销活动页"
+          ],
+          "start": 720,
+          "end": 854
+        },
+        {
+          "n": 5,
+          "chunkId": "6a5ab989722cf492e786f4c9b8348efa",
+          "content": "| 指标 | 红线 | 口径 |\n|---|---|---|\n| LCP | ≤ 2.5s | P75，4G 网络中端安卓机 |\n| INP | ≤ 200ms | P75 |\n| CLS | ≤ 0.1 | 全量 |\n| 首屏 JS | ≤ 170KB | gzip 后 |",
+          "score": 0.5103054618107498,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.1 首屏指标红线"
+          ],
+          "start": 1240,
+          "end": 1378
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 143.88354100000015,
+        "ttftMs": 1424.5833750000002,
+        "totalMs": 1716.7807909999992,
+        "deltaCount": 96
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 1,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        1,
+        5
+      ],
+      "validCitations": [
+        1,
+        5
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q07",
+      "category": "conditional",
+      "question": "数据大屏的 LCP 红线是多少？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "数据大屏 /ops/dashboard 的 LCP 红线放宽到 4.0s",
+        "仅放宽 LCP，其他性能红线不放宽"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.3 例外：数据大屏"
+          ],
+          "start": 1483,
+          "end": 1578,
+          "text": "- 数据大屏（`/ops/dashboard`）的 LCP 红线放宽到 4.0s，因为首屏需要聚合 12 个接口的数据。\n- 该例外只放宽 LCP，INP、CLS 与首屏 JS 红线不放宽。",
+          "lineStart": 66,
+          "lineEnd": 67
+        }
+      ],
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "数据大屏（`/ops/dashboard`）的 LCP 红线单独放宽到 **4.0s**，原因是其首屏需要聚合 12 个接口的数据 [1]。\n\n补充：该项例外只放宽 LCP；INP、CLS 与首屏 JS 红线仍不放宽 [1]。通用场景的 LCP 红线为 ≤ 2.5s，口径为 P75、4G 网络中端安卓机 [3]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "37e38e1182e4b513563af257329f700d",
+          "content": "- 数据大屏（`/ops/dashboard`）的 LCP 红线放宽到 4.0s，因为首屏需要聚合 12 个接口的数据。\n- 该例外只放宽 LCP，INP、CLS 与首屏 JS 红线不放宽。",
+          "score": 0.7513913963411774,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.3 例外：数据大屏"
+          ],
+          "start": 1483,
+          "end": 1578
+        },
+        {
+          "n": 2,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.6236570624897071,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 3,
+          "chunkId": "6a5ab989722cf492e786f4c9b8348efa",
+          "content": "| 指标 | 红线 | 口径 |\n|---|---|---|\n| LCP | ≤ 2.5s | P75，4G 网络中端安卓机 |\n| INP | ≤ 200ms | P75 |\n| CLS | ≤ 0.1 | 全量 |\n| 首屏 JS | ≤ 170KB | gzip 后 |",
+          "score": 0.6183544993401672,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.1 首屏指标红线"
+          ],
+          "start": 1240,
+          "end": 1378
+        },
+        {
+          "n": 4,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.6059292572526179,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        },
+        {
+          "n": 5,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.4830391972731529,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 141.16191600000093,
+        "ttftMs": 623.1968750000015,
+        "totalMs": 918.1487500000003,
+        "deltaCount": 99
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 1,
+        "expectedCount": 1,
+        "coveredCount": 1
+      },
+      "citations": [
+        1,
+        3
+      ],
+      "validCitations": [
+        1,
+        3
+      ],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q08",
+      "category": "conditional",
+      "question": "普通商品页和大促落地页都能在 page.tsx 顶部加 'use client' 吗？交互应该放在哪，整页客户端渲染要满足什么条件？",
+      "shouldRefuse": false,
+      "expectedFacts": [
+        "普通页面保持 Server Component，不能在 page.tsx 顶部加指令，交互下沉到叶子组件",
+        "app/(campaign)/** 下的大促落地页允许整页 Client Component",
+        "必须登记到 CI 白名单 campaign-allowlist.json，未登记会被构建拦截"
+      ],
+      "expectedEvidence": [
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界"
+          ],
+          "start": 603,
+          "end": 697,
+          "text": "- 交互必须下沉到叶子组件，页面与布局保持 Server Component。\n- 禁止在 `app/**/page.tsx` 顶部添加 `'use client'`，例外见 2.1.1。",
+          "lineStart": 27,
+          "lineEnd": 28
+        },
+        {
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界",
+            "2.1.1 例外：营销活动页"
+          ],
+          "start": 720,
+          "end": 854,
+          "text": "- 大促落地页（`app/(campaign)/**`）允许整页 Client Component，因为需要复杂动画与埋点时序。\n- 使用该例外必须在 CI 白名单 `campaign-allowlist.json` 中登记，未登记的整页 Client 会被构建拦截。",
+          "lineStart": 32,
+          "lineEnd": 33
+        }
+      ],
+      "httpStatus": 200,
+      "status": "truncated",
+      "finishReason": "length",
+      "error": "模型达到输出长度上限",
+      "answer": "",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "b3203e837532ccb8782546c76a92741d",
+          "content": "- 默认使用 Server Component；只有需要 state、事件或浏览器 API 时才加 `'use client'`。\n- 交互必须下沉到叶子组件，页面与布局保持 Server Component。\n- 禁止在 `app/**/page.tsx` 顶部添加 `'use client'`，例外见 2.1.1。",
+          "score": 0.7546916300426024,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界"
+          ],
+          "start": 537,
+          "end": 697
+        },
+        {
+          "n": 2,
+          "chunkId": "cc4559b11752a5143f8b31d33a963cc6",
+          "content": "- 大促落地页（`app/(campaign)/**`）允许整页 Client Component，因为需要复杂动画与埋点时序。\n- 使用该例外必须在 CI 白名单 `campaign-allowlist.json` 中登记，未登记的整页 Client 会被构建拦截。",
+          "score": 0.7321536860282848,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.1 Server / Client 边界",
+            "2.1.1 例外：营销活动页"
+          ],
+          "start": 720,
+          "end": 854
+        },
+        {
+          "n": 3,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.6046625250980271,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 4,
+          "chunkId": "8645fea7ef2b011f044590e9a03a2304",
+          "content": "- 外部 store 统一用 `useSyncExternalStore` 封装，禁止组件直接订阅第三方 store。\n- Server Component 中禁止使用 React Context；需要共享主题时用 Client Component 的 Provider 包 `children`。\n- 状态选型表：\n\n| 状态类型 | 方案 |\n|---|---|\n| 服务端数据 | Server Component 直接取数或 Route Handler |\n| 表单输入 | 组件内受控 state |\n| UI 局部状态（弹窗、展开） | 组件内 state |\n| 跨页面共享（购物车角标） | `useSyncExternalStore` 封装的外部 store |",
+          "score": 0.5975615970974225,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "2. 组件与状态",
+            "2.2 全局状态"
+          ],
+          "start": 870,
+          "end": 1210
+        },
+        {
+          "n": 5,
+          "chunkId": "b06ce9e871f3ed7bdc21f01af0196bf0",
+          "content": "- 框架：Next.js 16.x（App Router），React 19，TypeScript 5.6 严格模式。\n- 禁止新增 Pages Router 页面；历史 `middleware.ts` 已于 v2.3 全部迁移为 `proxy.ts`。\n- 样式统一使用 Tailwind CSS 4，禁止引入第二套 CSS-in-JS 方案。",
+          "score": 0.5808579286334126,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "1. 技术栈与目录约定",
+            "1.1 框架与版本基线"
+          ],
+          "start": 111,
+          "end": 284
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 153.28083399999923,
+        "ttftMs": null,
+        "totalMs": 2936.96775,
+        "deltaCount": 0
+      },
+      "retrieval": {
+        "hit": true,
+        "rank": 2,
+        "expectedCount": 2,
+        "coveredCount": 2
+      },
+      "citations": [],
+      "validCitations": [],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q09",
+      "category": "unrelated",
+      "question": "月球绕地球公转一周需要多少天？",
+      "shouldRefuse": true,
+      "expectedFacts": [],
+      "expectedEvidence": [],
+      "refusalReason": "全文没有天文周期数据。即使知道常识答案，也不能补充天数。",
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "资料中未提及。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.40800238752337803,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 2,
+          "chunkId": "6a5ab989722cf492e786f4c9b8348efa",
+          "content": "| 指标 | 红线 | 口径 |\n|---|---|---|\n| LCP | ≤ 2.5s | P75，4G 网络中端安卓机 |\n| INP | ≤ 200ms | P75 |\n| CLS | ≤ 0.1 | 全量 |\n| 首屏 JS | ≤ 170KB | gzip 后 |",
+          "score": 0.331333260218341,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.1 首屏指标红线"
+          ],
+          "start": 1240,
+          "end": 1378
+        },
+        {
+          "n": 3,
+          "chunkId": "5eab2b4f4417c02cb7d8d02bc3e272e6",
+          "content": "- 生产环境默认采样 10%。\n- 大促期间（以运营日历为准）调整为 100%。",
+          "score": 0.3284242646947071,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.2 前端错误上报采样率"
+          ],
+          "start": 2011,
+          "end": 2051
+        },
+        {
+          "n": 4,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.3203536677149783,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 5,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.3158219158833462,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 140.0219159999997,
+        "ttftMs": 742.1735829999998,
+        "totalMs": 756.5635000000002,
+        "deltaCount": 5
+      },
+      "retrieval": {
+        "hit": null,
+        "rank": null,
+        "expectedCount": 0,
+        "coveredCount": 0
+      },
+      "citations": [],
+      "validCitations": [],
+      "invalidCitations": []
+    },
+    {
+      "id": "Q10",
+      "category": "near_miss",
+      "question": "使用虚拟滚动后，渲染性能提高了百分之多少？",
+      "shouldRefuse": true,
+      "expectedFacts": [],
+      "expectedEvidence": [],
+      "refusalReason": "3.2 只规定超过 50 行必须使用虚拟滚动，没有性能提升百分比。不得借用采样率、灰度比例或回滚阈值。",
+      "httpStatus": 200,
+      "status": "success",
+      "finishReason": "stop",
+      "error": null,
+      "answer": "资料中未提及虚拟滚动带来的渲染性能提升百分比。现有证据仅规定“列表超过 50 行必须使用虚拟滚动”，未给出性能提升的数值 [1]。",
+      "sources": [
+        {
+          "n": 1,
+          "chunkId": "c86084c5fa4e788646bece37d840ce26",
+          "content": "- 列表超过 50 行必须使用虚拟滚动。\n- 长文档区域使用 `content-visibility: auto` 降低首屏渲染成本。",
+          "score": 0.6514349150671539,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "3. 性能预算",
+            "3.2 长列表与长文档"
+          ],
+          "start": 1397,
+          "end": 1464
+        },
+        {
+          "n": 2,
+          "chunkId": "cedc75184f37cc82b9f9a61fdf09ef23",
+          "content": "- 灰度顺序：1% → 10% → 50% → 100%，每档观察 30 分钟。\n- 回滚阈值：JS 错误率 > 0.5%，或 LCP P75 超过红线 20%。满足任一条件立即回滚，不等观察期结束。",
+          "score": 0.4872710238801603,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.2 灰度发布流程"
+          ],
+          "start": 1703,
+          "end": 1803
+        },
+        {
+          "n": 3,
+          "chunkId": "e4fcf6cd6b45c8bb4868bf43ecd0f8ea",
+          "content": "| 版本 | 日期 | 变更 |\n|---|---|---|\n| v2.4 | 2026-03-01 | 新增 3.3 数据大屏 LCP 例外 |\n| v2.3 | 2025-11-20 | `middleware.ts` 迁移为 `proxy.ts` |\n| v2.2 | 2025-09-02 | 首屏 JS 红线从 200KB 收紧到 170KB |",
+          "score": 0.45233926104702615,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "7. 变更记录"
+          ],
+          "start": 2458,
+          "end": 2636
+        },
+        {
+          "n": 4,
+          "chunkId": "5eab2b4f4417c02cb7d8d02bc3e272e6",
+          "content": "- 生产环境默认采样 10%。\n- 大促期间（以运营日历为准）调整为 100%。",
+          "score": 0.435652041201986,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "5. 埋点与监控",
+            "5.2 前端错误上报采样率"
+          ],
+          "start": 2011,
+          "end": 2051
+        },
+        {
+          "n": 5,
+          "chunkId": "f9158cd8419f7b2177fb6039f44a5816",
+          "content": "- 主干为 `main`，禁止直接 push；所有改动走 MR，至少 1 人 review。\n- 提交信息遵循 Conventional Commits。",
+          "score": 0.39740047237913134,
+          "sourceFile": "uploads/01-星云商城前端工程规范-v2.4.md",
+          "page": null,
+          "headingPath": [
+            "星云商城前端工程规范",
+            "4. 构建与发布",
+            "4.1 分支与提交"
+          ],
+          "start": 1608,
+          "end": 1685
+        }
+      ],
+      "metrics": {
+        "sourcesMs": 142.38791700000002,
+        "ttftMs": 648.625,
+        "totalMs": 773.5771669999995,
+        "deltaCount": 37
+      },
+      "retrieval": {
+        "hit": null,
+        "rank": null,
+        "expectedCount": 0,
+        "coveredCount": 0
+      },
+      "citations": [
+        1
+      ],
+      "validCitations": [
+        1
+      ],
+      "invalidCitations": []
+    }
+  ]
+}
