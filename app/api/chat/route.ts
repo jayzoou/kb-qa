@@ -3,21 +3,23 @@ import { createUIMessageStream, streamText, createUIMessageStreamResponse } from
 import { retrieve } from '../../../lib/rag/retrieve.mjs'
 
 export async function POST(req: Request) {
-  // 这里实现聊天接口逻辑
   const body = await req.json().catch(() => null);
   const question = body?.question;
-  const k = body?.k || 5;
-  const signal = body?.signal || undefined;
+  const k = body?.k === undefined ? 5 : body.k;
+  const signal = req.signal;
   if (!question || typeof question !== 'string' || !question.trim() || question.length > 1000) {
-    return new Response(JSON.stringify({ error: 'INVALID_QUESTION' }), { status: 400 });
+    return Response.json({ error: 'INVALID_QUESTION' }, { status: 400 });
+  }
+  if (!Number.isInteger(k) || k < 1 || k > 20) {
+    return Response.json({ error: 'INVALID_K' }, { status: 400 });
   }
 
   const CHAT_BASE_URL = process.env.CHAT_BASE_URL || '';
   const CHAT_API_KEY = process.env.CHAT_API_KEY || '';
   const CHAT_MODEL = process.env.CHAT_MODEL || '';
 
-  if(!CHAT_BASE_URL || !CHAT_API_KEY || !CHAT_MODEL) {
-    return new Response(JSON.stringify({ error: 'CHAT_CONFIG_MISSING' }), { status: 500 });
+  if (!CHAT_BASE_URL || !CHAT_API_KEY || !CHAT_MODEL) {
+    return Response.json({ error: 'CHAT_CONFIG_MISSING' }, { status: 503 });
   }
 
   const provider = createOpenAI({
@@ -85,7 +87,8 @@ export async function POST(req: Request) {
     },
     onError: error => {
       console.error('[chat:stream]', error);
-    }  
+      return '知识库检索失败，请重试或检查索引配置。';
+    },
   });
 
   return createUIMessageStreamResponse({ stream });
